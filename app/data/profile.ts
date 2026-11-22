@@ -120,7 +120,7 @@ export const profile: Profile = {
     {
       id: 'architecture',
       title: { ru: 'Архитектура', en: 'Architecture' },
-      items: ['Feature-Sliced Design', 'SSR / SSG', 'Web Performance', 'Design Systems', 'Component Libraries', 'Storybook'],
+      items: ['Feature-Sliced Design', 'SSR / SSG', 'Web Performance', 'Design Systems', 'Component Libraries', 'Storybook', 'Accessibility (WCAG, ARIA)'],
     },
     {
       id: 'quality',
@@ -195,7 +195,7 @@ export const profile: Profile = {
               'Заменил GrowthBook на Statsig как платформу экспериментов, что позволило запустить 100+ A/B-тестов в upsell-воронках; выигравшие варианты поднимали ARPU на $2–5 и повышали конверсию в upsell.',
               'Обновил стек (React 17 → 19, Vite 5 → 7, Tailwind 3 → 4, Jest → Vitest, npm → pnpm, Bugsnag → Sentry) и убрал устаревшие зависимости (MUI, styled-components, Recoil); время продакшн-сборки сократилось на 20%, хотя кода стало в 2,5 раза больше.',
               'Вместе с юристами вёл внедрение GDPR и CCPA для ЕС и США: выбрал TrustArc из 5 рассмотренных платформ управления согласиями для веба и мобильного приложения и настроил запуск 7 SDK аналитики и мониторинга только после согласия пользователя.',
-              'Внедрил E2E-тесты на Playwright (55 тестов для мобильных и десктопа) и пайплайн GitHub Actions → Vercel, который ставил релизный тег только при зелёных тестах. Пайплайн остановил 2 релиза, ломавших upsell.',
+              'Настроил E2E-тесты на Playwright (55 тестов для мобильных и десктопа) и пайплайн GitHub Actions → Vercel, который ставил релизный тег только при зелёных тестах. Пайплайн остановил 2 релиза, ломавших upsell.',
               'Разработал инструмент на Node.js и OpenAI API, автоматизировавший локализацию на 13 языков: время перевода одной задачи сократилось с 30 до 2 минут.',
               'Заменил Prettier на Biome и оставил ESLint только для границ импортов FSD и i18n: полный прогон lint и форматирования ускорился с ~27 до ~10 с.',
             ],
@@ -203,8 +203,8 @@ export const profile: Profile = {
               'Single-handedly migrated the React codebase to strict Feature-Sliced Design (FSD) over 13 months, replacing ~800 legacy files as the codebase grew from ~50K to ~125K lines of TypeScript.',
               'Replaced GrowthBook with Statsig as the experimentation platform, enabling 100+ A/B tests on upsell flows; winning variants lifted ARPU by $2–5 and improved upsell conversion.',
               'Modernized the stack (React 17 → 19, Vite 5 → 7, Tailwind 3 → 4, Jest → Vitest, npm → pnpm, Bugsnag → Sentry) and removed legacy dependencies (MUI, styled-components, Recoil), cutting production build time by 20% despite 2.5× more code.',
-              'Led GDPR/CCPA consent implementation for the EU and US with the legal team: chose TrustArc out of 5 evaluated consent platforms for web and mobile, and gated 7 analytics and monitoring SDKs on user consent.',
-              'Introduced Playwright E2E tests (55 tests, mobile and desktop) and a GitHub Actions → Vercel pipeline that tagged a release only when the tests passed, blocking 2 releases that would have broken the upsell flow.',
+              'Headed GDPR/CCPA consent implementation for the EU and US with the legal team: chose TrustArc out of 5 evaluated consent platforms for web and mobile, and gated 7 analytics and monitoring SDKs on user consent.',
+              'Set up Playwright E2E tests (55 tests, mobile and desktop) and a GitHub Actions → Vercel pipeline that tagged a release only when the tests passed, blocking 2 releases that would have broken the upsell flow.',
               'Developed a Node.js + OpenAI API tool that automated localization into 13 languages, cutting per-task translation time from 30 to 2 minutes.',
               'Replaced Prettier with Biome and scoped ESLint to FSD import boundaries and i18n checks, cutting the full lint and format check from ~27 to ~10 seconds.',
             ],
@@ -228,7 +228,7 @@ export const profile: Profile = {
           highlights: {
             ru: [
               'Совместно руководил миграцией ключевых модулей Krisha.kz (~1,5 млн MAU) с PHP/Twig/jQuery-монолита на Vue 3 / Nuxt 3 SSR и сделал эталонную реализацию для команды: новички больше не тратили месяцы на устаревший Twig.',
-              'Совместно развивал библиотеку компонентов на Vue 2/3 по дизайн-системе в Figma для 3 продуктовых команд (Krisha.kz, Kolesa.kz, Avtoelon.kz): настроил Storybook, помог довести версию для Vue 3.',
+              'Совместно развивал библиотеку компонентов на Vue 2/3 по дизайн-системе в Figma для 3 продуктовых команд (Krisha.kz, Kolesa.kz, Avtoelon.kz): настроил Storybook и с командой довёл UI-кит на внутреннем хакатоне 2023 (2-е место).',
               'Сократил настройку локального окружения для новых разработчиков с 2 дней до ~10 минут с помощью набора bash-скриптов (Docker, Nginx, LDAP).',
               'Сделал браузерный софтфон для CRM.krisha.kz на WebRTC (JsSIP), чтобы риелторы «Krisha Агенты» принимали звонки прямо в CRM: mute, рингтоны, уведомления на рабочем столе, STUN/TURN и логи в Sentry.',
               'В одиночку сделал webview подписания договоров на недвижимость для iOS и Android в проекте, с которым Kolesa стала первой продуктовой компанией Казахстана с аккредитованным удостоверяющим центром.',
@@ -237,7 +237,7 @@ export const profile: Profile = {
             ],
             en: [
               'Co-led migration of Krisha.kz core modules (~1.5M MAU) from a PHP/Twig/jQuery monolith to Vue 3 / Nuxt 3 SSR and built the reference implementation other engineers followed, so new hires no longer spent months learning a legacy Twig stack.',
-              'Co-maintained the company-wide Vue 2/3 component library built from the Figma design system and used by 3 product teams (Krisha.kz, Kolesa.kz, Avtoelon.kz); set up its Storybook and helped finish the Vue 3 version.',
+              'Co-maintained the company-wide Vue 2/3 component library built from the Figma design system and used by 3 product teams (Krisha.kz, Kolesa.kz, Avtoelon.kz); set up its Storybook and finished the UI kit with my team at a 2023 internal hackathon (2nd place).',
               'Reduced local dev-environment setup for new developers from 2 days to ~10 minutes with a bash automation suite covering Docker, Nginx and LDAP.',
               'Built an in-browser softphone for CRM.krisha.kz on WebRTC (JsSIP), letting Krisha Agents realtors take client calls inside the CRM, with mute, ringtones, desktop notifications, STUN/TURN setup and Sentry logging.',
               'Built the digital real-estate contract-signing webview in the iOS and Android apps as the sole developer, part of the project that made Kolesa the first product company in Kazakhstan to operate an accredited certificate authority.',
@@ -254,14 +254,16 @@ export const profile: Profile = {
             ru: [
               'Разработал и вёл CRM.krisha.kz, SPA на Vue для лидов, агентов и звонков: около 75% коммитов за обе роли в Kolesa, включая автообзвон в реальном времени через WebSockets (Centrifugo) для 4–6 операторов со 100+ лидами в день.',
               'Второй по числу коммитов из 61 разработчика в монорепозитории Krisha.kz (Vue-фронтенд и страницы на PHP/Twig).',
-              'Вёл фронтенд двух B2B-продуктов Krisha.kz, сделанных с нуля, «Новостройки» и «Krisha Агенты», а также «Лидогенерации»; проверял многошаговые сценарии через A/B-тесты.',
+              'Отвечал за фронтенд двух B2B-продуктов Krisha.kz, сделанных с нуля, «Новостройки» и «Krisha Агенты», а также «Лидогенерации»; проверял многошаговые сценарии через A/B-тесты.',
               'Перевёл сборку с Webpack 4 на 5 и настроил CI/CD на GitHub Actions с Docker-окружениями для разработки.',
+              'Был ментором и лектором на Kolesa Upgrade Frontend 2021, обучающей программе Kolesa Group по фронтенду.',
             ],
             en: [
               'Created and maintained CRM.krisha.kz, a Vue SPA for leads, agents and calls, authoring about 75% of its commits across both Kolesa roles, including real-time autodialing over WebSockets (Centrifugo) for 4–6 operators handling 100+ leads a day.',
-              'Ranked #2 of 61 contributors by commits in the Krisha.kz monorepo (Vue frontend and PHP/Twig pages).',
-              'Led the frontend of two Krisha.kz B2B products built from scratch, new-build listings and Krisha Agents, plus lead generation, validating multi-step flows via A/B tests.',
+              'Ranked 2nd of 61 contributors by commits in the Krisha.kz monorepo (Vue frontend and PHP/Twig pages).',
+              'Owned the frontend of two Krisha.kz B2B products built from scratch, new-build listings and Krisha Agents, plus lead generation, validating multi-step flows via A/B tests.',
               'Migrated builds from Webpack 4 to 5 and set up GitHub Actions CI/CD with Dockerized dev environments.',
+              'Mentored students and gave lectures at Kolesa Upgrade Frontend 2021, Kolesa Group’s frontend training program.',
             ],
           },
         },
@@ -410,8 +412,8 @@ export const profile: Profile = {
         en: 'A Vue + Storybook design system shared by two of the company’s products.',
       },
       description: {
-        ru: 'Развивал общую для компании библиотеку компонентов на Vue 2/3 по дизайн-системе из Figma: настроил Storybook и помог довести версию для Vue 3.',
-        en: 'Co-maintained the company-wide Vue 2/3 component library built from the Figma design system: set up its Storybook and helped finish the Vue 3 version.',
+        ru: 'Развивал общую для компании библиотеку компонентов на Vue 2/3 по дизайн-системе из Figma: настроил Storybook и с командой довёл UI-кит на внутреннем хакатоне 2023 (2-е место).',
+        en: 'Co-maintained the company-wide Vue 2/3 component library built from the Figma design system: set up its Storybook and finished the UI kit with my team at a 2023 internal hackathon (2nd place).',
       },
       impact: {
         ru: 'Библиотекой пользуются 3 продуктовые команды: Krisha.kz, Kolesa.kz, Avtoelon.kz.',
