@@ -8,9 +8,10 @@
  * он не конкурирует с отрисовкой и не трогает LCP. Вызовы `track()` до этого
  * момента копятся в dataLayer и уходят, когда скрипт загрузится.
  *
- * Просмотры страниц отправляем сами при смене пути (/ ↔ /ru). Автоматическое
- * отслеживание истории в GA выключено в настройках потока: на одностраничнике
- * оно считало бы просмотром каждый переход по якорю (#contact, #projects).
+ * Первый просмотр страницы gtag отправляет сам при загрузке. Дальше просмотр
+ * отправляем мы, только при смене пути (/ ↔ /ru). Автоматическое отслеживание
+ * истории в GA выключено в настройках потока: на одностраничнике оно считало бы
+ * просмотром каждый переход по якорю (#contact, #projects).
  */
 type GtagParams = Record<string, string | number | boolean | undefined>
 
@@ -38,7 +39,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   gtag('js', new Date())
   gtag('config', gaId, {
-    send_page_view: false,
     // Без рекламных функций: сайту не нужны ремаркетинг и демография Google
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
@@ -48,7 +48,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     gtag('event', 'page_view', {
       page_location: window.location.origin + window.location.pathname,
       page_title: document.title,
-      language: document.documentElement.lang,
     })
   }
 
@@ -70,7 +69,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   const whenIdle = (fn: () => void) =>
     'requestIdleCallback' in window ? window.requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 1500)
 
-  let lastPath = ''
+  // Путь первой загрузки уже посчитан самим gtag
+  let lastPath = window.location.pathname
   nuxtApp.hook('page:finish', () => {
     const path = window.location.pathname
     if (path === lastPath) return
