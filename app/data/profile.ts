@@ -164,7 +164,7 @@ export const profile: Profile = {
       roles: [
         {
           title: { ru: 'Web Team Lead', en: 'Web Team Lead' },
-          start: '2026-02',
+          start: '2026-01',
           end: '2026-08',
           highlights: {
             ru: [
@@ -188,7 +188,7 @@ export const profile: Profile = {
         {
           title: { ru: 'Senior Frontend Developer', en: 'Senior Frontend Developer' },
           start: '2024-09',
-          end: '2026-02',
+          end: '2026-01',
           highlights: {
             ru: [
               'В одиночку за 13 месяцев перевёл React-кодовую базу на строгий Feature-Sliced Design (FSD): заменил ~800 legacy-файлов, а код за это время вырос с ~50 до ~125 тыс. строк TypeScript.',
@@ -256,14 +256,14 @@ export const profile: Profile = {
               'Второй по числу коммитов из 61 разработчика в монорепозитории Krisha.kz (Vue-фронтенд и страницы на PHP/Twig).',
               'Отвечал за фронтенд двух B2B-продуктов Krisha.kz, сделанных с нуля, «Новостройки» и «Krisha Агенты», а также «Лидогенерации»; проверял многошаговые сценарии через A/B-тесты.',
               'Перевёл сборку с Webpack 4 на 5 и настроил CI/CD на GitHub Actions с Docker-окружениями для разработки.',
-              'Был ментором и лектором на Kolesa Upgrade Frontend 2021, обучающей программе Kolesa Group по фронтенду.',
+              'Был ментором и лектором на Kolesa Upgrade Frontend 2021, обучающей программе Kolesa Group по фронтенду, в основном для junior-разработчиков.',
             ],
             en: [
               'Created and maintained CRM.krisha.kz, a Vue SPA for leads, agents and calls, authoring about 75% of its commits across both Kolesa roles, including real-time autodialing over WebSockets (Centrifugo) for 4–6 operators handling 100+ leads a day.',
               'Ranked 2nd of 61 contributors by commits in the Krisha.kz monorepo (Vue frontend and PHP/Twig pages).',
               'Owned the frontend of two Krisha.kz B2B products built from scratch, new-build listings and Krisha Agents, plus lead generation, validating multi-step flows via A/B tests.',
               'Migrated builds from Webpack 4 to 5 and set up GitHub Actions CI/CD with Dockerized dev environments.',
-              'Mentored students and gave lectures at Kolesa Upgrade Frontend 2021, Kolesa Group’s frontend training program.',
+              'Mentored participants, mostly junior developers, and gave lectures at Kolesa Upgrade Frontend 2021, Kolesa Group’s frontend training program.',
             ],
           },
         },
@@ -281,13 +281,13 @@ export const profile: Profile = {
           end: '2019-05',
           highlights: {
             ru: [
-              'Сделал большую часть приложения Erinfo на React Native (MobX, AWS Amplify): камера и распознавание лиц на Amazon Rekognition, по которому службы первой помощи получали медданные пациента.',
+              'Сделал большую часть приложения Erinfo на React Native (MobX, AWS Amplify), через которое службы первой помощи получали медданные пациента: интерфейс и работу с камерой, включая проверку, что в кадре человек, перед распознаванием лица на бэкенде.',
               'Написал основной фронтенд Bitcoin Depot (React, TypeScript): карта биткоин-банкоматов и веб-интерфейсы.',
               'Главный контрибьютор UI-библиотеки студии на Vue и Google Material Components, которую переиспользовали в клиентских проектах; настроил Storybook для 3 редизайнов anime.club, чтобы ускорить передачу макетов.',
               'Выполнил 10+ проектов для международных клиентов, которых студия получала через Upwork-профиль основателя (Top 1%): CMS на GraphQL (Vue, Vuex), IoT-дашборд ветрогенераторов на AWS IoT (React, MobX), Electron-трекер времени Restaff.',
             ],
             en: [
-              'Developed most of the Erinfo React Native app (MobX, AWS Amplify), including the camera and face-recognition flow on Amazon Rekognition that identified patients and returned their medical data to first responders.',
+              'Developed most of the Erinfo React Native app (MobX, AWS Amplify) for first responders: built its UI and camera flow, including a check that a person was in frame before backend face recognition.',
               'Wrote most of the frontend for Bitcoin Depot’s Bitcoin ATM map and web interfaces (React, TypeScript).',
               'Drove the studio’s in-house Vue UI library on Google Material Components as its top contributor, reused across client projects; set up Storybook for 3 successive anime.club redesigns to speed up design handoff.',
               'Delivered 10+ projects for international clients won via the founder’s Top 1% Upwork profile, including a GraphQL CMS (Vue, Vuex), a wind-turbine IoT dashboard (React, MobX, AWS IoT) and Restaff, an Electron time tracker.',
