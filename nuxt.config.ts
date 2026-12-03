@@ -136,6 +136,11 @@ export default defineNuxtConfig({
       // Год фиксируется на сборке: Date в браузере дал бы расхождение
       // разметки при гидратации на стыке лет.
       buildYear: String(new Date().getFullYear()),
+      // Google Analytics 4. Идентификатор публичный, он и так виден в HTML.
+      // Пустой NUXT_PUBLIC_GA_ID="" отключает счётчик совсем.
+      gaId: process.env.NUXT_PUBLIC_GA_ID ?? 'G-H64L8B1RF9',
+      // Счётчик работает только на этом домене: не в dev, preview и тестах
+      gaHost: new URL(process.env.NUXT_PUBLIC_SITE_URL || 'https://bekstar.tech').hostname,
     },
   },
 

@@ -3,6 +3,7 @@ import { profile } from '~/data/profile'
 
 const { t } = useI18n()
 const { tx } = useLocalized()
+const { track } = useAnalytics()
 
 /**
  * Профили, которые рекрутер забирает первым делом. Почту здесь не повторяем:
@@ -40,7 +41,11 @@ const profileLinks = profile.socials.filter(social => social.href.startsWith('ht
 
         <ul class="hero__profiles" :aria-label="t('a11y.profiles')">
           <li v-for="social in profileLinks" :key="social.id">
-            <AppLink class="hero__profile" :href="social.href">
+            <AppLink
+              class="hero__profile"
+              :href="social.href"
+              @click="track('contact', { method: social.id, location: 'hero' })"
+            >
               <AppIcon :name="social.icon as never" :size="18" />
               {{ social.label }}
             </AppLink>

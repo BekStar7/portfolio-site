@@ -3,6 +3,7 @@ import { profile } from '~/data/profile'
 
 const { t } = useI18n()
 const { tx } = useLocalized()
+const { track } = useAnalytics()
 
 const isCopied = ref(false)
 let resetTimer: ReturnType<typeof setTimeout> | undefined
@@ -10,6 +11,7 @@ let resetTimer: ReturnType<typeof setTimeout> | undefined
 async function copyEmail() {
   try {
     await navigator.clipboard.writeText(profile.email)
+    track('contact', { method: 'copy_email', location: 'contact' })
     isCopied.value = true
     clearTimeout(resetTimer)
     resetTimer = setTimeout(() => (isCopied.value = false), 2500)
@@ -34,7 +36,9 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
         <p class="contact__lead prose">{{ t('contact.lead') }}</p>
 
         <div class="contact__actions">
-          <a class="btn btn--primary" :href="`mailto:${profile.email}`">
+          <a class="btn btn--primary" :href="`mailto:${profile.email}`"
+            @click="track('contact', { method: 'email', location: 'contact' })"
+          >
             <AppIcon name="mail" :size="18" />
             {{ profile.email }}
           </a>
@@ -53,7 +57,12 @@ onBeforeUnmount(() => clearTimeout(resetTimer))
 
         <ul class="contact__socials" :aria-label="t('a11y.socialLinks')">
           <li v-for="social in profile.socials" :key="social.id">
-            <AppLink class="contact__social" :href="social.href" :show-icon="false">
+            <AppLink
+              class="contact__social"
+              :href="social.href"
+              :show-icon="false"
+              @click="track('contact', { method: social.id, location: 'contact' })"
+            >
               <AppIcon :name="social.icon as never" :size="19" />
               <span class="contact__social-label">
                 <span class="contact__social-name">{{ social.label }}</span>

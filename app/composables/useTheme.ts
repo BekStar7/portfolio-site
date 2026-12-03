@@ -11,6 +11,7 @@ export const THEME_STORAGE_KEY = 'portfolio-theme'
  */
 export function useTheme() {
   const theme = useState<ThemeName>('theme', () => 'dark')
+  const analytics = useAnalytics()
 
   function apply(next: ThemeName) {
     theme.value = next
@@ -42,7 +43,9 @@ export function useTheme() {
       ? applied
       : window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 
-    apply(current === 'dark' ? 'light' : 'dark')
+    const next: ThemeName = current === 'dark' ? 'light' : 'dark'
+    apply(next)
+    analytics.track('theme_change', { theme: next })
   }
 
   return { theme: readonly(theme), toggle }
