@@ -30,7 +30,7 @@ export function toDateTimeAttr(value: YearMonth): string {
 export function monthsBetween(start: YearMonth, end: YearMonth | null): number {
   const from = parse(start)
   const to = end ? parse(end) : nowYearMonth()
-  return Math.max(1, (to.year - from.year) * 12 + (to.month - from.month))
+  return (to.year - from.year) * 12 + (to.month - from.month) + 1
 }
 
 function nowYearMonth(): { year: number, month: number } {
