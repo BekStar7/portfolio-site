@@ -232,6 +232,9 @@ Google Analytics 4: аккаунт «BekStar Portfolio», ресурс `bekstar.
   по якорям просмотрами не считаются (в настройках потока выключено
   отслеживание истории браузера).
 - Рекламные функции Google (сигналы, персонализация) отключены.
+- Скрипт gtag.js отдаётся с нашего домена (`/scripts/ga.js`, воркер Cloudflare
+  забирает его у Google): в части сетей googletagmanager.com заблокирован.
+  Если прокси не ответил, скрипт грузится напрямую.
 - События сайта — в [`app/composables/useAnalytics.ts`](app/composables/useAnalytics.ts):
   `contact` (параметры `method`, `location`) и `theme_change` (`theme`).
   Прокрутку до конца и переходы на внешние сайты GA собирает сам.

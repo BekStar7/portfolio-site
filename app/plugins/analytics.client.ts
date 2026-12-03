@@ -52,10 +52,18 @@ export default defineNuxtPlugin((nuxtApp) => {
     })
   }
 
-  function loadScript() {
+  // Сначала скрипт с нашего домена (server/routes/scripts/ga.js.ts): в части
+  // сетей googletagmanager.com недоступен. Если прокси не ответил — напрямую.
+  function loadScript(src = '/scripts/ga.js', fallback = true) {
     const script = document.createElement('script')
     script.async = true
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`
+    script.src = src
+    if (fallback) {
+      script.onerror = () => {
+        script.remove()
+        loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`, false)
+      }
+    }
     document.head.appendChild(script)
   }
 
@@ -71,8 +79,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     nextTick(pageView)
   })
 
-  if (document.readyState === 'complete') whenIdle(loadScript)
-  else window.addEventListener('load', () => whenIdle(loadScript), { once: true })
+  if (document.readyState === 'complete') whenIdle(() => loadScript())
+  else window.addEventListener('load', () => whenIdle(() => loadScript()), { once: true })
 
   return {
     provide: {
