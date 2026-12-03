@@ -160,7 +160,7 @@ export const profile: Profile = {
       company: 'Zimran',
       note: 'EdTech',
       logo: '/logos/zimran.svg',
-      location: { ru: 'Удалённо (офис в Лимасоле)', en: 'Remote (Limassol HQ)' },
+      location: { ru: 'Алматы, Казахстан', en: 'Almaty, Kazakhstan' },
       roles: [
         {
           title: { ru: 'Web Team Lead', en: 'Web Team Lead' },
