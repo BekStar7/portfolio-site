@@ -355,6 +355,36 @@ export const profile: Profile = {
       },
     },
     {
+      id: 'khanshop',
+      title: 'Khan Shop',
+      period: '2026',
+      summary: {
+        ru: 'Интернет-витрина авточехлов с подбором по машине и продажами через Kaspi.kz.',
+        en: 'An online storefront for car seat covers with a vehicle-based finder and sales through Kaspi.kz.',
+      },
+      description: {
+        ru: 'Сделал в одиночку, от макета до прода: подбор «марка → модель → год», ~4 000 SSG-страниц на русском и казахском, импорт каталога из тех же файлов, что владелец загружает в Kaspi (12 000+ позиций, прайсы на 144 000+ артикулов), точные ссылки на товары Kaspi и автообновление отзывов. Сторис и ролики подтягиваются из Instagram Graph API, есть админка и A/B-тест кнопки покупки. Деплой без простоя на свой VPS с откатом одной командой.',
+        en: 'Built solo, from mockup to production: a make → model → year finder, ~4,000 statically generated pages in Russian and Kazakh, and catalog import from the same files the owner uploads to Kaspi (12k+ listings, 144k+ priced SKUs), with exact Kaspi product links and auto-synced reviews. Stories and reels come from the Instagram Graph API; there is an admin panel and an A/B test of the buy button. Zero-downtime deploys to a VPS with one-command rollback.',
+      },
+      impact: {
+        ru: 'Запущен через 2 дня после макета; Lighthouse 100 по Accessibility, SEO и Best Practices.',
+        en: 'Shipped 2 days after the mockup; Lighthouse 100 for Accessibility, SEO and Best Practices.',
+      },
+      tags: ['Next.js 16', 'React 19', 'TypeScript', 'SQLite', 'Instagram Graph API', 'Caddy'],
+      links: [
+        { label: { ru: 'Открыть сайт', en: 'Visit the site' }, href: 'https://khanshop.kz/?utm_source=bekstar.tech&utm_medium=portfolio&utm_campaign=projects', primary: true },
+      ],
+      image: {
+        src: '/projects/khanshop.webp',
+        width: 1200,
+        height: 750,
+        alt: {
+          ru: 'Главная Khan Shop в тёмной теме: баннер акции на авточехлы за 39 990 ₸ и подбор чехлов по марке автомобиля с поиском и кнопками популярных марок.',
+          en: 'The Khan Shop home page in dark theme: a promo banner for seat covers at 39,990 ₸ and the car finder with a search field and popular make buttons.',
+        },
+      },
+    },
+    {
       id: 'splitcheck',
       title: 'SplitCheck Bot',
       period: '2026',
